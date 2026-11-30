@@ -1,4 +1,4 @@
-import { createUser } from "../services/users.service.js";
+import { createUser, verifyLogin, getUserById } from "../services/users.service.js";
 
 export function register(req, res) {
   const { nom, prenom, email, password } = req.body;
@@ -14,11 +14,27 @@ export function register(req, res) {
   }
 }
 
-export function userLogin(req, res) {
-  const { email, password } = req.body;
-  if (!email || !password)
-    return res.status(400).json({ error: "email et password sont requis" });
+export function login(req, res) {
+  const { email, password, remember } = req.body;
+  const user = typeof email === "string" && typeof password === "string" ? verifyLogin(email.trim(), password) : null;
+  if (!user) return res.status(401).json({ error: "Identifiants incorrects" });
 
-  // TODO : vérifier l'email et le mot de passe, renvoyer un token JWT si OK
-  
+  req.session.regenerate(err => {                        // nouvelle session : évite la fixation de session
+    if (err) return res.status(500).json({ error: "Erreur serveur" });
+    req.session.userId = user.id;
+    if (remember) req.session.cookie.maxAge = 30 * 24 * 3600 * 1000;   // 30 jours, sinon expire à la fermeture
+    res.json(user);
+  });
+}
+
+export function logout(req, res) {
+  req.session.destroy(() => {
+    res.clearCookie("connect.sid");
+    res.status(204).end();
+  });
+}
+
+// "Qui suis-je ?" : renvoie l'utilisateur, ou null pour un visiteur (pas d'erreur dans la console)
+export function me(req, res) {
+  res.json(req.session.userId ? getUserById(req.session.userId) ?? null : null);
 }

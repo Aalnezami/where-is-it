@@ -85,6 +85,13 @@ const I18N = {
     "pager.prev": "Précédent", 
     "pager.next": "Suivant",
 
+    "nav.space": "Mon espace", "nav.logout": "Déconnexion", "space.kicker": "Ton espace", "space.hello": "Bonjour {name} !",
+    "space.sub": "Que veux-tu faire aujourd’hui ?", "space.soon": "Bientôt",
+    "space.publish": "Publier un objet", "space.publish.p": "Déclare un objet perdu ou trouvé.",
+    "space.mine": "Mes annonces", "space.mine.p": "Gère les annonces que tu as publiées.",
+    "space.claims": "Mes réclamations", "space.claims.p": "Suis tes demandes et réponds aux messages.",
+    "space.fav": "Mes favoris", "space.fav.p": "Retrouve les annonces mises de côté.",
+
     footer: "Un projet d’étudiant, fait avec soin."
   },
   en: {
@@ -173,6 +180,13 @@ const I18N = {
 
     "pager.prev": "Previous", 
     "pager.next": "Next",
+
+    "nav.space": "My space", "nav.logout": "Log out", "space.kicker": "Your space", "space.hello": "Hello {name}!",
+    "space.sub": "What would you like to do today?", "space.soon": "Soon",
+    "space.publish": "Post an item", "space.publish.p": "Report a lost or found item.",
+    "space.mine": "My listings", "space.mine.p": "Manage the listings you posted.",
+    "space.claims": "My claims", "space.claims.p": "Follow your requests and reply to messages.",
+    "space.fav": "My favorites", "space.fav.p": "Find the listings you saved.",
 
     footer: "A student project, made with care."
   }

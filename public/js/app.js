@@ -283,7 +283,7 @@ async function chargerLes3AnnoncesLesPlusRecentes() {
         const res = await fetch(API + "/items/first3");
         if (!res.ok) throw new Error(res.status);
         const items = await res.json();
-        $("recentAnnonces").innerHTML = items.length
+        $("favResults").innerHTML = items.length
             ? items.map(creerCarte).join("")
             : `<p class="col-12 text-center text-muted">${t("results.empty.hint")}</p>`;
     } catch (e) {

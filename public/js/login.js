@@ -26,7 +26,7 @@ $("form").addEventListener("submit", async e => {
     body: JSON.stringify({ email: $("email").value, password: $("pw").value, remember: $("remember").checked })
   }).catch(() => null);
 
-  if (res && res.ok) location.href = "index.html";
+  if (res && res.ok) location.href = "../pages/espace.html";
   else { $("err").classList.remove("d-none"); $("err").focus(); }
 });
 
