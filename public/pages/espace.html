@@ -50,34 +50,31 @@
   <main id="main" class="container py-5 invisible">
     <p class="kicker" data-i18n="space.kicker">Ton espace</p>
     <h1 id="hello" class="display-5 mt-3 mb-1"></h1>
-    <p class="text-muted mb-5"><span data-i18n="space.sub">Que veux-tu faire aujourd’hui ?</span> · <span id="email"></span></p>
+    <p class="text-muted mb-5"><span data-i18n="space.sub">Que veux-tu faire aujourd’hui ?</span></p>
 
-    <div class="row g-4">
-      <div class="col-12 col-md-6">
-        <div class="auth-card h-100 opacity-75" aria-disabled="true">
-          <span class="badge text-bg-secondary float-end" data-i18n="space.soon">Bientôt</span>
-          <h2 class="h4" data-i18n="space.publish">Publier un objet</h2>
-          <p class="mb-0" data-i18n="space.publish.p">Déclare un objet perdu ou trouvé.</p>
-        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="col">
+        <a class="btn btn-slant btn-lost w-100 h-100 py-4 d-flex align-items-center justify-content-center" href="/prive/publier.html" aria-disabled="true" tabindex="-1">
+          <span>
+            <strong class="d-block fs-4" data-i18n="space.publish">Publier un objet</strong>
+            <small class="d-block" data-i18n="space.publish.p">Déclare un objet perdu ou trouvé.</small>
+          </span>
+        </a>
       </div>
-      <div class="col-12 col-md-6">
-        <div class="auth-card h-100 opacity-75" aria-disabled="true">
-          <span class="badge text-bg-secondary float-end" data-i18n="space.soon">Bientôt</span>
-          <h2 class="h4" data-i18n="space.mine">Mes annonces</h2>
-          <p class="mb-0" data-i18n="space.mine.p">Gère les annonces que tu as publiées.</p>
-        </div>
+      <div class="col">
+        <a class="btn btn-slant btn-found w-100 h-100 py-4 d-flex align-items-center justify-content-center" href="/prive/mes-annonces.html" aria-disabled="true" tabindex="-1">
+          <span>
+            <strong class="d-block fs-4" data-i18n="space.mine">Mes annonces</strong>
+            <small class="d-block" data-i18n="space.mine.p">Gère les annonces que tu as publiées.</small>
+          </span>
+        </a>
       </div>
-      <div class="col-12 col-md-6">
-        <div class="auth-card h-100 opacity-75" aria-disabled="true">
-          <span class="badge text-bg-secondary float-end" data-i18n="space.soon">Bientôt</span>
-          <h2 class="h4" data-i18n="space.claims">Mes réclamations</h2>
-          <p class="mb-0" data-i18n="space.claims.p">Suis tes demandes et réponds aux messages.</p>
-        </div>
-      </div>
-      <div class="col-12 col-md-6">
-        <a class="auth-card d-block h-100 text-decoration-none text-reset" href="/pages/favoris.html">
-          <h2 class="h4" data-i18n="space.fav">Mes favoris</h2>
-          <p class="mb-0" data-i18n="space.fav.p">Retrouve les annonces mises de côté.</p>
+      <div class="col">
+        <a class="btn btn-slant btn-sun w-100 h-100 py-4 d-flex align-items-center justify-content-center" href="/prive/reclamations.html" aria-disabled="true" tabindex="-1">
+          <span>
+            <strong class="d-block fs-4" data-i18n="space.claims">Mes réclamations</strong>
+            <small class="d-block" data-i18n="space.claims.p">Suis tes demandes et réponds aux messages.</small>
+          </span>
         </a>
       </div>
     </div>

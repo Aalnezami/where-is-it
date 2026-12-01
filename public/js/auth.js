@@ -1,3 +1,4 @@
+// auth.js
 // Partagé par toutes les pages. L'état réel de la connexion est sur le serveur (session) :
 // ici on ne fait que le demander, pour adapter l'affichage.
 async function getUser() {

@@ -1,3 +1,4 @@
+// espace.js
 // Accueil de l'espace privé. Ce contrôle sert au confort (redirection) ;
 // la vraie protection des données est faite côté serveur (requireAuth).
 let user = null;
@@ -9,7 +10,7 @@ function afficherBienvenue() {
 (async () => {
   user = await getUser();
   if (!user) { location.href = "/pages/login.html"; return; }
-  document.getElementById("email").textContent = user.email;
+  //document.getElementById("email").textContent = user.email;
   afficherBienvenue();
   document.getElementById("main").classList.remove("invisible");
 })();
