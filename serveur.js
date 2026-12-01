@@ -13,6 +13,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const SqliteStore = SqliteStoreFactory(session);
 
+app.set("trust proxy", 1);   // Render est derrière un proxy HTTPS : sans ça, le cookie "secure" n'est jamais envoyé
+
 app.use(express.json());                                              // lit le JSON des requêtes (avant les routes)
 app.use(express.static(fileURLToPath(new URL("./public", import.meta.url))));  // sert le site (HTML, CSS, JS)
 app.use(session({
