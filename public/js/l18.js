@@ -91,6 +91,7 @@ const I18N = {
     "space.mine": "Mes annonces", "space.mine.p": "Gère les annonces que tu as publiées.",
     "space.claims": "Mes réclamations", "space.claims.p": "Suis tes demandes et réponds aux messages.",
     "space.fav": "Mes favoris", "space.fav.p": "Retrouve les annonces mises de côté.",
+    "space.hello" : "Bonjour {name} !",
 
     footer: "Un projet d’étudiant, fait avec soin."
   },
@@ -187,6 +188,7 @@ const I18N = {
     "space.mine": "My listings", "space.mine.p": "Manage the listings you posted.",
     "space.claims": "My claims", "space.claims.p": "Follow your requests and reply to messages.",
     "space.fav": "My favorites", "space.fav.p": "Find the listings you saved.",
+    "space.hello" : "Hello {name} !",
 
     footer: "A student project, made with care."
   }

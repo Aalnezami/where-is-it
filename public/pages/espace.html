@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
   <a class="skip-link visually-hidden-focusable" href="#main" data-i18n="skip">Aller au contenu</a>
 
   <header>
@@ -38,7 +38,7 @@
                 <svg viewBox="0 0 60 30" width="26" height="13" aria-hidden="true"><clipPath id="uk"><path d="M30 15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" clip-path="url(#uk)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>EN
               </button>
             </div>
-            <a id="authLink" class="btn btn-sun btn-sm" href="/pages/login.html" aria-current="page" data-i18n="nav.login">Connexion</a>
+            <a id="authLink" class="btn btn-sun btn-sm" href="/pages/login.html" data-i18n="nav.login">Connexion</a>
             <button id="logoutBtn" type="button" class="btn btn-outline-light btn-sm d-none" data-i18n="nav.logout">Déconnexion</button>
           </div>
         </div>
@@ -46,38 +46,95 @@
     </nav>
   </header>
 
-  <!-- invisible tant qu'on n'a pas vérifié la connexion : pas de flash de contenu privé -->
-  <main id="main" class="container py-5 invisible">
+<!-- invisible tant qu'on n'a pas vérifié la connexion : pas de flash de contenu privé -->
+  <main id="main" class="container py-5 flex-grow-1 invisible">
     <p class="kicker" data-i18n="space.kicker">Ton espace</p>
-    <h1 id="hello" class="display-5 mt-3 mb-1"></h1>
-    <p class="text-muted mb-5"><span data-i18n="space.sub">Que veux-tu faire aujourd’hui ?</span></p>
+    <h1 id="hello" class="display-5 mt-3 mb-1" data-i18n="space.hello">Bonjour</h1>
+    <p class="text-muted mb-4"><span data-i18n="space.sub">Que veux-tu faire aujourd’hui ?</span></p>
 
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-      <div class="col">
-        <a class="btn btn-slant btn-lost w-100 h-100 py-4 d-flex align-items-center justify-content-center" href="/prive/publier.html" aria-disabled="true" tabindex="-1">
-          <span>
-            <strong class="d-block fs-4" data-i18n="space.publish">Publier un objet</strong>
-            <small class="d-block" data-i18n="space.publish.p">Déclare un objet perdu ou trouvé.</small>
-          </span>
-        </a>
+    <!-- 1. Boutons d'action compacts -->
+    <section aria-label="Actions rapides" class="mb-3">
+      <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+          <a class="btn btn-slant btn-lost w-100 h-100 py-2 px-3 d-flex align-items-center justify-content-center" href="/prive/publier.html">
+            <span>
+              <strong class="d-block fs-6" data-i18n="space.publish">Publier un objet</strong>
+              <small class="d-block" data-i18n="space.publish.p">Déclare un objet perdu ou trouvé.</small>
+            </span>
+          </a>
+        </div>
+        <div class="col">
+          <a class="btn btn-slant btn-found w-100 h-100 py-2 px-3 d-flex align-items-center justify-content-center" href="/prive/mes-annonces.html">
+            <span>
+              <strong class="d-block fs-6" data-i18n="space.mine">Mes annonces</strong>
+              <small class="d-block" data-i18n="space.mine.p">Gère les annonces que tu as publiées.</small>
+            </span>
+          </a>
+        </div>
+        <div class="col">
+          <a class="btn btn-slant btn-sun w-100 h-100 py-2 px-3 d-flex align-items-center justify-content-center" href="/prive/reclamations.html">
+            <span>
+              <strong class="d-block fs-6" data-i18n="space.claims">Mes réclamations</strong>
+              <small class="d-block" data-i18n="space.claims.p">Suis tes demandes et réponds aux messages.</small>
+            </span>
+          </a>
+        </div>
       </div>
-      <div class="col">
-        <a class="btn btn-slant btn-found w-100 h-100 py-4 d-flex align-items-center justify-content-center" href="/prive/mes-annonces.html" aria-disabled="true" tabindex="-1">
-          <span>
-            <strong class="d-block fs-4" data-i18n="space.mine">Mes annonces</strong>
-            <small class="d-block" data-i18n="space.mine.p">Gère les annonces que tu as publiées.</small>
-          </span>
-        </a>
+    </section>
+
+    <!-- 2. Bloc recherche visible et organisé -->
+    <section id="recherche" class="search-box mt-0" aria-labelledby="t-search">
+      <h2 id="t-search" class="h4 mb-3" data-i18n="search.title">Chercher un objet</h2>
+
+      <div class="row g-2 mb-3">
+        <div class="col-12 col-sm-6">
+          <button type="button" onclick="selectObjetRecherche(1)" class="btn btn-slant btn-lost w-100 py-2">
+            <span data-i18n="cta.lost">J’ai perdu quelque chose</span>
+            <strong id="icon_check_perdu"></strong>
+          </button>
+        </div>
+        <div class="col-12 col-sm-6">
+          <button type="button" onclick="selectObjetRecherche(2)" class="btn btn-slant btn-found w-100 py-2" id="icon-check2">
+            <span data-i18n="cta.found">J’ai trouvé quelque chose</span>
+            <strong id="icon_check_trouve"></strong>
+          </button>
+        </div>
       </div>
-      <div class="col">
-        <a class="btn btn-slant btn-sun w-100 h-100 py-4 d-flex align-items-center justify-content-center" href="/prive/reclamations.html" aria-disabled="true" tabindex="-1">
-          <span>
-            <strong class="d-block fs-4" data-i18n="space.claims">Mes réclamations</strong>
-            <small class="d-block" data-i18n="space.claims.p">Suis tes demandes et réponds aux messages.</small>
-          </span>
-        </a>
-      </div>
-    </div>
+
+      <form id="form" class="row g-3" role="search">
+        <div id="messageContainer" class="col-12 d-none"></div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <label for="q" class="form-label" data-i18n="search.q">Mot-clé</label>
+          <input id="q" class="form-control" type="search" autocomplete="off" placeholder="clés, sac, carte…" data-i18n-ph="search.ph">
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <label for="categorie" class="form-label" data-i18n="search.cat">Catégorie</label>
+          <select id="categorie" class="form-select">
+            <option value="" data-i18n="search.all">Toutes</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <label for="villes" class="form-label" data-i18n="search.ville">Ville</label>
+          <select id="villes" class="form-select">
+            <option value="" data-i18n="search.all">Toutes</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <label for="couleurs" class="form-label" data-i18n="search.couleur">Couleur</label>
+          <select id="couleurs" class="form-select">
+            <option value="" data-i18n="search.all">Toutes</option>
+          </select>
+        </div>
+
+        <div class="col-12 d-grid mt-3">
+          <button type="button" class="btn btn-ink" onclick="searchItems()" data-i18n="search.go">Chercher</button>
+        </div>
+      </form>
+    </section>
   </main>
 
   <footer class="py-4">
