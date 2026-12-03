@@ -4,13 +4,12 @@
 let user = null;
 
 function afficherBienvenue() {
-  document.getElementById("hello").textContent = t("space.hello", { name: user.prenom });
+  document.getElementById("userName").textContent = user.prenom;
 }
 
 (async () => {
   user = await getUser();
   if (!user) { location.href = "/pages/login.html"; return; }
-  //document.getElementById("email").textContent = user.email;
   afficherBienvenue();
   document.getElementById("main").classList.remove("invisible");
 })();
