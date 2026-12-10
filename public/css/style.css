@@ -119,3 +119,34 @@ footer{background:var(--navy);color:#E9EAF8}
 .fav::before{content:"♡"}
 .fav[aria-pressed="true"]::before{content:"♥"}
  
+
+/* Empêcher Bootstrap d'écraser le fond des boutons Perdu / Trouvé quand ils sont cochés/actifs */
+.btn-check:checked + .btn-lost,
+.btn-lost.active,
+.btn-lost:active {
+  background-color: var(--coral) !important;
+  border-color: var(--navy) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 3px var(--navy), 0 6px 14px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.btn-check:checked + .btn-found,
+.btn-found.active,
+.btn-found:active {
+  background-color: var(--teal) !important;
+  border-color: var(--navy) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 3px var(--navy), 0 6px 14px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Atténuer légèrement celui qui n'est pas sélectionné pour un contraste net */
+.btn-check:not(:checked) + .btn-slant {
+  opacity: 0.65;
+  transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-check:not(:checked) + .btn-slant:hover {
+  opacity: 0.95;
+}

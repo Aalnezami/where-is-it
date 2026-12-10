@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { list, mine, get, first3, create, update, remove } from "../controllers/items.controller.js";
+import { list, mine, get, first3, create, update, remove, matches } from "../controllers/items.controller.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { uploadPhoto } from "../middleware/upload.js";
 
@@ -17,6 +17,7 @@ function handlePhotoUpload(req, res, next) {
 router.get("/", list);
 router.get("/first3", first3);
 router.get("/mine", requireAuth, mine);
+router.get("/:id/matches", requireAuth, matches);
 router.get("/:id", get);
 router.post("/", requireAuth, handlePhotoUpload, create);
 router.put("/:id", requireAuth, update);

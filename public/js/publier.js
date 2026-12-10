@@ -158,4 +158,29 @@ document.getElementById("publishForm").addEventListener("submit", async e => {
     }
 })();
 
+const SVG_CHECK_TYPE = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-check2" viewBox="0 0 16 16">
+  <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/>
+</svg>`;
+
+function majCheckTypeAnnonce() {
+  const checked = document.querySelector('input[name="type_id"]:checked');
+  const val = checked ? Number(checked.value) : 1;
+  const checkLost = document.getElementById("check_lost");
+  const checkFound = document.getElementById("check_found");
+  const labelLost = document.querySelector('label[for="typeLost"]');
+  const labelFound = document.querySelector('label[for="typeFound"]');
+
+  if (checkLost) checkLost.innerHTML = val === 1 ? SVG_CHECK_TYPE : "";
+  if (checkFound) checkFound.innerHTML = val === 2 ? SVG_CHECK_TYPE : "";
+
+  if (labelLost) labelLost.classList.toggle("active", val === 1);
+  if (labelFound) labelFound.classList.toggle("active", val === 2);
+}
+
+document.querySelectorAll('input[name="type_id"]').forEach(radio => {
+  radio.addEventListener("change", majCheckTypeAnnonce);
+});
+
+majCheckTypeAnnonce();
+
 applyI18n();

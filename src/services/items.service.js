@@ -81,3 +81,116 @@ export function updateItem(id, f) {
 
 export const deleteItem = id =>
   db.prepare("DELETE FROM items WHERE id = ?").run(id).changes > 0;
+
+// regles de matching : 40% catégorie, 20% couleur, 20% lieu, 10% date, 10% mots-clés
+const STOP_WORDS = new Set([
+  "le", "la", "les", "un", "une", "des", "du", "de", "d", "et", "ou", "a", "à",
+  "en", "dans", "sur", "avec", "sans", "pour", "par", "au", "aux", "ce", "cet",
+  "cette", "ces", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses",
+  "qui", "que", "quoi", "dont", "est", "sont", "été", "etre", "être",
+  "objet", "perdu", "perdue", "trouve", "trouvé", "trouvee", "trouvée"
+]);
+
+function extraireMotsCles(texte) {
+  if (!texte) return new Set();
+  const tokens = String(texte)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(m => m.length >= 3 && !STOP_WORDS.has(m));
+  return new Set(tokens);
+}
+
+function normaliserLieu(place) {
+  return String(place || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function ecartJours(dateA, dateB) {
+  if (!dateA || !dateB) return Infinity;
+  const msA = Date.parse(`${dateA}T00:00:00Z`);
+  const msB = Date.parse(`${dateB}T00:00:00Z`);
+  if (Number.isNaN(msA) || Number.isNaN(msB)) return Infinity;
+  return Math.abs(msA - msB) / (1000 * 60 * 60 * 24);
+}
+
+export function getMatchingItems(itemId, minScore = 50) {
+  const source = getItem(itemId);
+  if (!source) return null;
+
+  // On ne cherche que sur les annonces opposées (Perdu <-> Trouvé : type 1 <-> 2)
+  const oppositeTypeId = Number(source.type_id) === 1 ? 2 : 1;
+
+  const candidates = db.prepare(`
+    SELECT
+      i.*,
+      t.label_fr AS type_fr, t.label_en AS type_en, t.hex AS type_hex,
+      c.label_fr AS category_fr, c.label_en AS category_en,
+      col.label_fr AS color_fr, col.label_en AS color_en, col.hex AS color_hex,
+      s.label_fr AS status_fr, s.label_en AS status_en, s.hex AS status_hex,
+      ci.name AS city, ci.postal_code
+    FROM items i
+    JOIN itemType t ON t.id = i.type_id
+    JOIN categories c ON c.id = i.category_id
+    JOIN colors col ON col.id = i.color_id
+    JOIN itemStatus s ON s.id = i.status_id
+    JOIN cities ci ON ci.id = i.city_id
+    WHERE i.id != ?
+      AND i.type_id = ?
+      AND i.status_id = 1
+  `).all(Number(itemId), oppositeTypeId);
+
+  const srcLieu = normaliserLieu(source.place);
+  const srcMots = extraireMotsCles(`${source.title || ""} ${source.description || ""}`);
+
+  const matches = [];
+
+  for (const cand of candidates) {
+    let score = 0;
+    const details = [];
+
+    if (Number(cand.category_id) === Number(source.category_id)) {
+      score += 40;
+      details.push("category");
+    }
+    if (Number(cand.color_id) === Number(source.color_id)) {
+      score += 20;
+      details.push("color");
+    }
+    if (srcLieu && normaliserLieu(cand.place) === srcLieu) {
+      score += 20;
+      details.push("place");
+    }
+    if (ecartJours(source.date, cand.date) < 3) {
+      score += 10;
+      details.push("date");
+    }
+
+    const candMots = extraireMotsCles(`${cand.title || ""} ${cand.description || ""}`);
+    let communs = 0;
+    for (const mot of srcMots) {
+      if (candMots.has(mot)) communs++;
+    }
+    if (communs > 0) {
+      score += 10;
+      details.push("keywords");
+    }
+
+    if (score >= minScore) {
+      matches.push({
+        ...cand,
+        match_score: score,
+        match_reasons: details
+      });
+    }
+  }
+
+  matches.sort((a, b) => b.match_score - a.match_score || b.date.localeCompare(a.date));
+  return { source, matches };
+}

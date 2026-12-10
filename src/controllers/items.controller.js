@@ -110,3 +110,14 @@ export function remove(req, res) {
 
   items.deleteItem(req.params.id) ? res.status(204).end() : notFound(res);
 }
+
+export function matches(req, res) {
+  const userId = getAuthUserId(req);
+  if (!userId) return res.status(401).json({ error: "Non authentifié" });
+
+  const existing = items.getItem(req.params.id);
+  if (!existing) return notFound(res);
+  if (existing.user_id !== userId) return forbidden(res);
+
+  res.json(items.getMatchingItems(req.params.id, 50));
+}

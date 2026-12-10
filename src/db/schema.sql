@@ -181,14 +181,12 @@ CREATE INDEX IF NOT EXISTS idx_items_city ON items (city_id);
 -- donnes de test
 INSERT OR IGNORE INTO users (nom, prenom, email, password_hash)
 VALUES
-('Martin', 'Lucas', 'lucas.martin@test.fr', 'HASH_TEST_1'),
-('Le Goff', 'Emma', 'emma.legoff@test.fr', 'HASH_TEST_2'),
-('Bernard', 'Adam', 'adam.bernard@test.fr', 'HASH_TEST_3'),
-('Moreau', 'Sarah', 'sarah.moreau@test.fr', 'HASH_TEST_4'),
-('Petit', 'Thomas', 'thomas.petit@test.fr', 'HASH_TEST_5'),
-('Dubois', 'Lina', 'lina.dubois@test.fr', 'HASH_TEST_6');
-
-
+('Martin', 'Lucas', 'lucas.martin@test.fr', '$2b$10$.yd.8f9qJGvYRxeyDHQH7emiRb7c.iT/gHXMREJ4rFxIMc2dEdFsa'),
+('Le Goff', 'Emma', 'emma.legoff@test.fr', '$2b$10$.yd.8f9qJGvYRxeyDHQH7emiRb7c.iT/gHXMREJ4rFxIMc2dEdFsa'),
+('Bernard', 'Adam', 'adam.bernard@test.fr', '$2b$10$.yd.8f9qJGvYRxeyDHQH7emiRb7c.iT/gHXMREJ4rFxIMc2dEdFsa'),
+('Moreau', 'Sarah', 'sarah.moreau@test.fr', '$2b$10$.yd.8f9qJGvYRxeyDHQH7emiRb7c.iT/gHXMREJ4rFxIMc2dEdFsa'),
+('Petit', 'Thomas', 'thomas.petit@test.fr', '$2b$10$.yd.8f9qJGvYRxeyDHQH7emiRb7c.iT/gHXMREJ4rFxIMc2dEdFsa'),
+('Dubois', 'Lina', 'lina.dubois@test.fr', '$2b$10$.yd.8f9qJGvYRxeyDHQH7emiRb7c.iT/gHXMREJ4rFxIMc2dEdFsa');
 
 
 -- 1 : Lunettes de soleil noires
@@ -310,6 +308,231 @@ WHERE NOT EXISTS (
     SELECT 1 FROM items WHERE title = 'Trousse de clés et effets personnels'
 );
 
+-- 8 : Correspondance forte avec "Lunettes de soleil noires" (100/100)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'emma.legoff@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Lunettes de soleil noires trouvées',
+    'Lunettes de soleil à monture noire épaisse posées sur une table.',
+    (SELECT id FROM categories WHERE label_fr = 'Lunettes'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Bibliothèque universitaire',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-11',
+    'lunettes de soleil.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Lunettes de soleil noires trouvées'
+);
+
+-- 9 : Correspondance forte avec "Parapluie pliant bleu marine" (100/100)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'sarah.moreau@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Parapluie pliant bleu marine trouvé',
+    'Parapluie pliant bleu avec poignée noire et dragonne.',
+    (SELECT id FROM categories WHERE label_fr = 'Parapluies'),
+    (SELECT id FROM colors WHERE label_fr = 'Bleu'),
+    'Amphithéâtre A',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-13',
+    'parapluie pliant.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Parapluie pliant bleu marine trouvé'
+);
+
+-- 10 : Correspondance forte avec "Sac à dos noir" (100/100)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'lina.dubois@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Sac à dos noir trouvé',
+    'Petit sac à dos noir avec fermeture éclair et poche avant.',
+    (SELECT id FROM categories WHERE label_fr = 'Sacs'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Hall du bâtiment C',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-15',
+    'sac à dos noir.webp'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Sac à dos noir trouvé'
+);
+
+-- 11 : Annonce PERDUE "Écouteurs sans fil noirs" (match avec annonce 4 : 90/100)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
+    'Écouteurs sans fil noirs perdus',
+    'Écouteurs sans fil noirs avec leur boîtier de charge.',
+    (SELECT id FROM categories WHERE label_fr = 'Écouteurs et casques'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Cafétéria',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-14',
+    'écouteurs sans fil.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Écouteurs sans fil noirs perdus'
+);
+
+-- 12 : Annonce PERDUE "Chargeur de téléphone blanc et câble rouge" (match avec annonce 2 : 90/100)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'thomas.petit@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
+    'Chargeur de téléphone blanc et câble rouge perdu',
+    'Adaptateur secteur blanc avec câble rouge.',
+    (SELECT id FROM categories WHERE label_fr = 'Chargeurs et câbles'),
+    (SELECT id FROM colors WHERE label_fr = 'Blanc'),
+    'Salle informatique 204',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-12',
+    'chargeur de téléphone.webp'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Chargeur de téléphone blanc et câble rouge perdu'
+);
+
+-- 13 : Annonce PERDUE "Gourde en inox verte" (match avec annonce 6 : 90/100)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'adam.bernard@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
+    'Gourde en inox verte perdue',
+    'Gourde en inox vert clair avec bouchon à anse.',
+    (SELECT id FROM categories WHERE label_fr = 'Gourdes et bouteilles'),
+    (SELECT id FROM colors WHERE label_fr = 'Vert'),
+    'Terrain de sport',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-16',
+    'gourde en inox.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Gourde en inox verte perdue'
+);
+
+-- 14 : Annonce PERDUE "Trousse de clés et effets personnels" (match avec annonce 7 : 90/100)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'emma.legoff@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
+    'Trousse de clés et effets personnels perdue',
+    'Trousseau de clés avec porte-clés tressé.',
+    (SELECT id FROM categories WHERE label_fr = 'Clés'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Couloir bâtiment A',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-17',
+    'trousses de cles.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Trousse de clés et effets personnels perdue'
+);
+
+-- 15 : Score 70/100 avec "Lunettes de soleil noires" (10/11/2026, Lunettes, Noir, BU)
+-- Catégorie (40) + Couleur (20) + Mot-clé "lunettes" (10) ; lieu différent + écart > 3j
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'lina.dubois@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Paire de lunettes trouvée',
+    'Monture sombre laissée sur un banc.',
+    (SELECT id FROM categories WHERE label_fr = 'Lunettes'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Cafétéria',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-20',
+    'lunettes de soleil.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Paire de lunettes trouvée'
+);
+
+-- 16 : Score 60/100 avec "Parapluie pliant bleu marine" (12/11/2026, Parapluies, Bleu, Amphi A)
+-- Catégorie (40) + Couleur (20) ; lieu différent, écart > 3j, pas de mot-clé commun
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'emma.legoff@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Modèle trouvé près du parking',
+    'Oublié après un cours du matin.',
+    (SELECT id FROM categories WHERE label_fr = 'Parapluies'),
+    (SELECT id FROM colors WHERE label_fr = 'Bleu'),
+    'Parking nord',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-22',
+    'parapluie pliant.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Modèle trouvé près du parking'
+);
+
+-- 17 : Score 50/100 avec "Sac à dos noir" (14/11/2026, Sacs, Noir, Hall bâtiment C)
+-- Catégorie (40) + Date < 3j (10) ; couleur différente, lieu différent, pas de mot-clé commun
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'sarah.moreau@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Affaire trouvée au gymnase',
+    'Posée près des vestiaires en fin de journée.',
+    (SELECT id FROM categories WHERE label_fr = 'Sacs'),
+    (SELECT id FROM colors WHERE label_fr = 'Gris'),
+    'Gymnase',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-15',
+    'sac à dos noir.webp'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Affaire trouvée au gymnase'
+);
+
+-- 18 : Score 80/100 avec "Écouteurs sans fil noirs perdus" (14/11/2026, Écouteurs et casques, Noir, Cafétéria)
+-- Catégorie (40) + Couleur (20) + Lieu (20) ; écart > 3j, pas de mot-clé commun
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'thomas.petit@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Matériel audio trouvé',
+    'Déposé au comptoir en fin de service.',
+    (SELECT id FROM categories WHERE label_fr = 'Écouteurs et casques'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Cafétéria',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-25',
+    'écouteurs sans fil.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Matériel audio trouvé'
+);
+
+-- 19 : Score 70/100 avec "Gourde en inox verte perdue" (16/11/2026, Gourdes et bouteilles, Vert, Terrain de sport)
+-- Catégorie (40) + Lieu (20) + Mot-clé "gourde" (10) ; couleur différente, écart > 3j
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Gourde oubliée après entraînement',
+    'Laissée sur le banc du stade.',
+    (SELECT id FROM categories WHERE label_fr = 'Gourdes et bouteilles'),
+    (SELECT id FROM colors WHERE label_fr = 'Bleu'),
+    'Terrain de sport',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-28',
+    'gourde en inox.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Gourde oubliée après entraînement'
+);
+
+-- Assure les noms de photos :
+UPDATE items SET photo = 'lunettes de soleil.jpg' WHERE title = 'Paire de lunettes trouvée';
+UPDATE items SET photo = 'parapluie pliant.jpg' WHERE title = 'Modèle trouvé près du parking';
+UPDATE items SET photo = 'sac à dos noir.webp' WHERE title = 'Affaire trouvée au gymnase';
+UPDATE items SET photo = 'écouteurs sans fil.jpg' WHERE title = 'Matériel audio trouvé';
+UPDATE items SET photo = 'gourde en inox.jpg' WHERE title = 'Gourde oubliée après entraînement';
+
+-- Assure les noms de photos sur ces annonces :
+UPDATE items SET photo = 'lunettes de soleil.jpg' WHERE title = 'Lunettes de soleil noires trouvées';
+UPDATE items SET photo = 'parapluie pliant.jpg' WHERE title = 'Parapluie pliant bleu marine trouvé';
+UPDATE items SET photo = 'sac à dos noir.webp' WHERE title = 'Sac à dos noir trouvé';
+UPDATE items SET photo = 'écouteurs sans fil.jpg' WHERE title = 'Écouteurs sans fil noirs perdus';
+UPDATE items SET photo = 'chargeur de téléphone.webp' WHERE title = 'Chargeur de téléphone blanc et câble rouge perdu';
+UPDATE items SET photo = 'gourde en inox.jpg' WHERE title = 'Gourde en inox verte perdue';
+UPDATE items SET photo = 'trousses de cles.jpg' WHERE title = 'Trousse de clés et effets personnels perdue';
+
 UPDATE items SET photo = 'lunettes de soleil.jpg' WHERE title = 'Lunettes de soleil noires';
 UPDATE items SET photo = 'chargeur de téléphone.webp' WHERE title = 'Chargeur de téléphone blanc et câble rouge';
 UPDATE items SET photo = 'parapluie pliant.jpg' WHERE title = 'Parapluie pliant bleu marine';
@@ -317,8 +540,6 @@ UPDATE items SET photo = 'écouteurs sans fil.jpg' WHERE title = 'Écouteurs san
 UPDATE items SET photo = 'sac à dos noir.webp' WHERE title = 'Sac à dos noir';
 UPDATE items SET photo = 'gourde en inox.jpg' WHERE title = 'Gourde en inox verte';
 UPDATE items SET photo = 'trousses de cles.jpg' WHERE title = 'Trousse de clés et effets personnels';
-
-
 
 
 -- Mise à jour si les annonces existent déjà :
