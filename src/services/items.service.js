@@ -17,7 +17,7 @@ const SELECT = `SELECT items.id, items.user_id,
   JOIN itemStatus ON itemStatus.id = items.status_id`;
 
 export function searchItems({ type_id, category_id, city_id, color_id, q, page = 1, limit = 9 }) {
-  const where = ["items.status_id = 1"];      // 1 = Ouvert
+  const where = ["items.status_id = 1"];
   const params = {};
   if (type_id)     { where.push("items.type_id = @type_id");         params.type_id = type_id; }
   if (category_id) { where.push("items.category_id = @category_id"); params.category_id = category_id; }
@@ -33,8 +33,8 @@ export function searchItems({ type_id, category_id, city_id, color_id, q, page =
   return { items, page, limit, total, totalPages: Math.ceil(total / limit) };
 }
 
-// export const listItems = () =>
-//   db.prepare(`SELECT ${COLS} FROM items ORDER BY date DESC, id DESC`).all();
+export const listUserItems = userId =>
+  db.prepare(`${SELECT} WHERE items.user_id = ? ORDER BY items.created_at DESC, items.id DESC`).all(userId);
 
 export const getItem = id =>
   db.prepare(`${SELECT} WHERE items.id = ?`).get(id);
@@ -42,26 +42,42 @@ export const getItem = id =>
 export const first3 = () =>
   db.prepare(`${SELECT} WHERE items.status_id = 1 ORDER BY items.date DESC, items.id DESC LIMIT 3`).all();
 
-// export function createItem(i) {
-//   const { user_id, type_id, title, description = null, category_id, color_id, place, city_id, date } = i;
-// const info = db.prepare(
-//   `INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-//    VALUES (@user_id, @type_id, @title, @description, @category_id, @color_id, @place, @city_id, @date)`
-// ).run({ user_id, type_id, title, description, category_id, color_id, place, city_id, date });
-//   return getItem(info.lastInsertRowid);
-// }
+export function createItem(i) {
+  const { user_id, type_id, title, description = null, category_id, color_id, place, city_id, date, photo } = i;
+  const info = db.prepare(
+    `INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+     VALUES (@user_id, @type_id, @title, @description, @category_id, @color_id, @place, @city_id, @date, @photo)`
+  ).run({ user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo });
+  return getItem(info.lastInsertRowid);
+}
 
-// // Modification partielle : un champ absent (null) garde sa valeur actuelle grâce à COALESCE
-// export function updateItem(id, f) {
-//   const { title = null, description = null, category_id = null, color_id = null, place = null, city_id = null, date = null, status = null } = f;
-//   db.prepare(
-//     `UPDATE items SET title = COALESCE(@title, title), description = COALESCE(@description, description),
-//        category_id = COALESCE(@category_id, category_id), color_id = COALESCE(@color_id, color_id),
-//        place = COALESCE(@place, place), city_id = COALESCE(@city_id, city_id), date = COALESCE(@date, date), status = COALESCE(@status, status)
-//      WHERE id = @id`
-//   ).run({ title, description, category_id, color_id, place, city_id , date, status, id });
-//   return getItem(id);
-// }
+export function updateItem(id, f) {
+  const {
+    title = null,
+    description = null,
+    category_id = null,
+    color_id = null,
+    place = null,
+    city_id = null,
+    date = null,
+    status_id = null
+  } = f;
 
-// export const deleteItem = id =>
-//   db.prepare("DELETE FROM items WHERE id = ?").run(id).changes > 0;
+  db.prepare(
+    `UPDATE items SET
+       title = COALESCE(@title, title),
+       description = COALESCE(@description, description),
+       category_id = COALESCE(@category_id, category_id),
+       color_id = COALESCE(@color_id, color_id),
+       place = COALESCE(@place, place),
+       city_id = COALESCE(@city_id, city_id),
+       date = COALESCE(@date, date),
+       status_id = COALESCE(@status_id, status_id)
+     WHERE id = @id`
+  ).run({ title, description, category_id, color_id, place, city_id, date, status_id, id });
+
+  return getItem(id);
+}
+
+export const deleteItem = id =>
+  db.prepare("DELETE FROM items WHERE id = ?").run(id).changes > 0;

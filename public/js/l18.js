@@ -95,6 +95,33 @@ const I18N = {
 
     "recent.empty": "Aucune annonce pour le moment.",
 
+    // Commun pages privées
+    "back.space": "Retour à mon espace",
+
+    // publier.html
+    "publish.kicker": "Nouvelle annonce",
+    "publish.title": "Publier un objet",
+    "publish.sub": "Déclare un objet perdu ou trouvé sur le campus.",
+    "publish.form_title": "Informations de l’objet",
+    "publish.submit": "Publier",
+    "item.titre": "Titre",
+    "item.titre_ph": "Ex : Clés, sac à dos, carte…",
+    "item.lieu": "Lieu précis",
+    "item.lieu_ph": "BU, amphi, cafétéria…",
+    "item.date": "Date",
+    "item.desc": "Description",
+    "item.desc_ph": "Détails utiles pour identifier l’objet…",
+
+    // mes-annonces.html
+    "mine.kicker": "Gestion",
+
+    // reclamations.html
+    "claims.kicker": "Suivi & messages",
+    "claims.received": "Demandes reçues",
+    "claims.sent": "Demandes envoyées",
+
+    "item.photo": "Photo (obligatoire)",
+
     footer: "Un projet d’étudiant, fait avec soin."
   },
   en: {
@@ -193,6 +220,33 @@ const I18N = {
     "space.hello" : "Hello ",
 
     "recent.empty": "No listings yet.",
+
+    // Shared private pages
+    "back.space": "Back to my space",
+
+    // publier.html
+    "publish.kicker": "New listing",
+    "publish.title": "Post an item",
+    "publish.sub": "Report a lost or found item on campus.",
+    "publish.form_title": "Item details",
+    "publish.submit": "Publish",
+    "item.titre": "Title",
+    "item.titre_ph": "E.g. Keys, backpack, card…",
+    "item.lieu": "Specific location",
+    "item.lieu_ph": "Library, lecture hall, cafeteria…",
+    "item.date": "Date",
+    "item.desc": "Description",
+    "item.desc_ph": "Helpful details to identify the item…",
+
+    // mes-annonces.html
+    "mine.kicker": "Management",
+
+    // reclamations.html
+    "claims.kicker": "Tracking & messages",
+    "claims.received": "Received requests",
+    "claims.sent": "Sent requests",
+
+    "item.photo": "Photo (required)",
 
     footer: "A student project, made with care."
   }

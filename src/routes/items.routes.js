@@ -1,17 +1,25 @@
 import { Router } from "express";
-import { list, get, first3 } from "../controllers/items.controller.js";
+import { list, mine, get, first3, create, update, remove } from "../controllers/items.controller.js";
 import { requireAuth } from "../middleware/requireAuth.js";
+import { uploadPhoto } from "../middleware/upload.js";
 
 const router = Router();
 
-router.get("/", list);           // GET    /api/items      : liste
-router.get("/first3", first3);  // les 3 annonces le plus récentes
-router.get("/:id", get);         // GET    /api/items/3    : une annonce
-// router.post("/", create);        // POST   /api/items      : publier
-// router.put("/:id", update);      // PUT    /api/items/3    : modifier
-// router.delete("/:id", remove);   // DELETE /api/items/3    : supprimer
-// router.post("/", requireAuth, create);          // publier : connecté obligatoire
-// router.put("/:id", requireAuth, update);        // modifier
-// router.delete("/:id", requireAuth, remove);    // supprimer
+function handlePhotoUpload(req, res, next) {
+  uploadPhoto.single("photo")(req, res, err => {
+    if (err) {
+      return res.status(400).json({ error: err.message || "Erreur lors de l'envoi de la photo" });
+    }
+    next();
+  });
+}
+
+router.get("/", list);
+router.get("/first3", first3);
+router.get("/mine", requireAuth, mine);
+router.get("/:id", get);
+router.post("/", requireAuth, handlePhotoUpload, create);
+router.put("/:id", requireAuth, update);
+router.delete("/:id", requireAuth, remove);
 
 export default router;

@@ -178,7 +178,6 @@ CREATE INDEX IF NOT EXISTS idx_messages_claim ON messages (claim_id, created_at)
 CREATE INDEX IF NOT EXISTS idx_items_city ON items (city_id);
 
 
-
 -- donnes de test
 INSERT OR IGNORE INTO users (nom, prenom, email, password_hash)
 VALUES
@@ -192,328 +191,201 @@ VALUES
 
 
 
--- 1 : Clés perdues
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
+-- 1 : Lunettes de soleil noires
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
 SELECT
     (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
     (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
-    'Trousseau de clés perdu',
-    'Trousseau de trois clés avec porte-clés bleu.',
-    (SELECT id FROM categories WHERE label_fr = 'Clés'),
-    (SELECT id FROM colors WHERE label_fr = 'Bleu'),
+    'Lunettes de soleil noires',
+    'Lunettes de soleil à monture noire épaisse.',
+    (SELECT id FROM categories WHERE label_fr = 'Lunettes'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
     'Bibliothèque universitaire',
     (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-10'
+    '2026-11-10',
+    'lunettes de soleil.jpg'
 WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Trousseau de clés perdu'
+    SELECT 1 FROM items WHERE title = 'Lunettes de soleil noires'
 );
 
--- 2 : Clés trouvées (correspondance potentielle avec annonce 1)
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
+-- 2 : Chargeur de téléphone blanc et câble rouge
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
 SELECT
     (SELECT id FROM users WHERE email = 'emma.legoff@test.fr'),
     (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
-    'Trousseau de clés trouvé',
-    'Trois clés avec un porte-clés bleu trouvées près de la bibliothèque.',
-    (SELECT id FROM categories WHERE label_fr = 'Clés'),
-    (SELECT id FROM colors WHERE label_fr = 'Bleu'),
-    'Bibliothèque universitaire',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-11'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Trousseau de clés trouvé'
-);
-
--- 3 : Téléphone perdu
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'adam.bernard@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
-    'iPhone perdu',
-    'iPhone noir avec coque transparente.',
-    (SELECT id FROM categories WHERE label_fr = 'Téléphones'),
-    (SELECT id FROM colors WHERE label_fr = 'Noir'),
-    'Amphithéâtre A',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-12'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'iPhone perdu'
-);
-
--- 4 : Téléphone trouvé
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'sarah.moreau@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
-    'Téléphone trouvé amphithéâtre',
-    'Téléphone noir avec coque transparente trouvé sur une chaise.',
-    (SELECT id FROM categories WHERE label_fr = 'Téléphones'),
-    (SELECT id FROM colors WHERE label_fr = 'Noir'),
-    'Amphithéâtre A',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-12'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Téléphone trouvé amphithéâtre'
-);
-
--- 5 : Sac perdu
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'thomas.petit@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
-    'Sac à dos perdu',
-    'Sac à dos noir contenant des cahiers et une trousse.',
-    (SELECT id FROM categories WHERE label_fr = 'Sacs'),
-    (SELECT id FROM colors WHERE label_fr = 'Noir'),
-    'Hall du bâtiment C',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-08'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Sac à dos perdu'
-);
-
--- 6 : Sac trouvé
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'lina.dubois@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
-    'Sac noir trouvé',
-    'Sac noir avec plusieurs cahiers à l intérieur.',
-    (SELECT id FROM categories WHERE label_fr = 'Sacs'),
-    (SELECT id FROM colors WHERE label_fr = 'Noir'),
-    'Hall du bâtiment C',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-09'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Sac noir trouvé'
-);
-
--- 7 : Carte étudiante perdue
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
-    'Carte étudiante perdue',
-    'Carte étudiante dans un étui transparent.',
-    (SELECT id FROM categories WHERE label_fr = 'Cartes et papiers'),
-    (SELECT id FROM colors WHERE label_fr = 'Transparent'),
-    'Cafétéria',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-13'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Carte étudiante perdue'
-);
-
--- 8 : Carte trouvée
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'emma.legoff@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
-    'Carte étudiante trouvée',
-    'Carte trouvée près des tables de la cafétéria.',
-    (SELECT id FROM categories WHERE label_fr = 'Cartes et papiers'),
-    (SELECT id FROM colors WHERE label_fr = 'Transparent'),
-    'Cafétéria',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-13'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Carte étudiante trouvée'
-);
-
--- 9 : Ordinateur perdu
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'adam.bernard@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
-    'Ordinateur portable perdu',
-    'Ordinateur gris de marque Lenovo avec autocollant.',
-    (SELECT id FROM categories WHERE label_fr = 'Ordinateurs et tablettes'),
-    (SELECT id FROM colors WHERE label_fr = 'Gris'),
-    'Salle informatique 204',
-    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-14'
-WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Ordinateur portable perdu'
-);
-
--- 10 : Écouteurs trouvés
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
-SELECT
-    (SELECT id FROM users WHERE email = 'sarah.moreau@test.fr'),
-    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
-    'Écouteurs trouvés',
-    'Écouteurs sans fil blancs dans leur boîtier.',
-    (SELECT id FROM categories WHERE label_fr = 'Écouteurs et casques'),
+    'Chargeur de téléphone blanc et câble rouge',
+    'Adaptateur secteur blanc avec câble rouge branché.',
+    (SELECT id FROM categories WHERE label_fr = 'Chargeurs et câbles'),
     (SELECT id FROM colors WHERE label_fr = 'Blanc'),
     'Salle informatique 204',
     (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-14'
+    '2026-11-11',
+    'chargeur de téléphone.webp'
 WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Écouteurs trouvés'
+    SELECT 1 FROM items WHERE title = 'Chargeur de téléphone blanc et câble rouge'
 );
 
--- 11 : Gourde perdue
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
+-- 3 : Parapluie pliant bleu marine
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'adam.bernard@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
+    'Parapluie pliant bleu marine',
+    'Parapluie pliant bleu avec poignée noire et dragonne.',
+    (SELECT id FROM categories WHERE label_fr = 'Parapluies'),
+    (SELECT id FROM colors WHERE label_fr = 'Bleu'),
+    'Amphithéâtre A',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-12',
+    'parapluie pliant.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Parapluie pliant bleu marine'
+);
+
+-- 4 : Écouteurs sans fil noirs
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'sarah.moreau@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Écouteurs sans fil noirs',
+    'Écouteurs sans fil noirs avec leur boîtier de charge ouvert.',
+    (SELECT id FROM categories WHERE label_fr = 'Écouteurs et casques'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Cafétéria',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-13',
+    'écouteurs sans fil.jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Écouteurs sans fil noirs'
+);
+
+-- 5 : Sac à dos noir
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
 SELECT
     (SELECT id FROM users WHERE email = 'thomas.petit@test.fr'),
     (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
-    'Gourde perdue',
-    'Gourde métallique verte avec bouchon noir.',
+    'Sac à dos noir',
+    'Petit sac à dos noir avec fermeture éclair et poche avant.',
+    (SELECT id FROM categories WHERE label_fr = 'Sacs'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
+    'Hall du bâtiment C',
+    (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
+    '2026-11-14',
+    'sac à dos noir.webp'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Sac à dos noir'
+);
+
+-- 6 : Gourde en inox verte
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'lina.dubois@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
+    'Gourde en inox verte',
+    'Gourde en inox vert clair avec bouchon à anse.',
     (SELECT id FROM categories WHERE label_fr = 'Gourdes et bouteilles'),
     (SELECT id FROM colors WHERE label_fr = 'Vert'),
     'Terrain de sport',
     (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-15'
+    '2026-11-15',
+    'gourde en inox.jpg'
 WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Gourde perdue'
+    SELECT 1 FROM items WHERE title = 'Gourde en inox verte'
 );
 
--- 12 : Montre trouvée
-INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date)
+-- 7 : Trousse de clés et effets personnels
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
 SELECT
-    (SELECT id FROM users WHERE email = 'lina.dubois@test.fr'),
+    (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
     (SELECT id FROM itemType WHERE label_fr = 'Trouvé'),
-    'Montre trouvée',
-    'Montre avec bracelet argenté trouvée dans un couloir.',
-    (SELECT id FROM categories WHERE label_fr = 'Montres et bijoux'),
-    (SELECT id FROM colors WHERE label_fr = 'Argenté'),
+    'Trousse de clés et effets personnels',
+    'Trousseau de clés avec porte-clés tressé posé sur un bureau.',
+    (SELECT id FROM categories WHERE label_fr = 'Clés'),
+    (SELECT id FROM colors WHERE label_fr = 'Noir'),
     'Couloir bâtiment A',
     (SELECT id FROM cities WHERE name = 'Brest' AND postal_code = '29200'),
-    '2026-11-16'
+    '2026-11-16',
+    'trousses de cles.jpg'
 WHERE NOT EXISTS (
-    SELECT 1 FROM items WHERE title = 'Montre trouvée'
+    SELECT 1 FROM items WHERE title = 'Trousse de clés et effets personnels'
 );
 
+UPDATE items SET photo = 'lunettes de soleil.jpg' WHERE title = 'Lunettes de soleil noires';
+UPDATE items SET photo = 'chargeur de téléphone.webp' WHERE title = 'Chargeur de téléphone blanc et câble rouge';
+UPDATE items SET photo = 'parapluie pliant.jpg' WHERE title = 'Parapluie pliant bleu marine';
+UPDATE items SET photo = 'écouteurs sans fil.jpg' WHERE title = 'Écouteurs sans fil noirs';
+UPDATE items SET photo = 'sac à dos noir.webp' WHERE title = 'Sac à dos noir';
+UPDATE items SET photo = 'gourde en inox.jpg' WHERE title = 'Gourde en inox verte';
+UPDATE items SET photo = 'trousses de cles.jpg' WHERE title = 'Trousse de clés et effets personnels';
 
 
 
--- Réclamation 1 : Lucas réclame le trousseau trouvé (en attente)
+
+-- Mise à jour si les annonces existent déjà :
+UPDATE items SET photo = '/uploads/lunettes de soleil.jpg' WHERE title = 'Lunettes de soleil noires';
+UPDATE items SET photo = '/uploads/chargeur de téléphone.webp' WHERE title = 'Chargeur de téléphone blanc et câble rouge';
+UPDATE items SET photo = '/uploads/parapluie pliant.jpg' WHERE title = 'Parapluie pliant bleu marine';
+UPDATE items SET photo = '/uploads/écouteurs sans fil.jpg' WHERE title = 'Écouteurs sans fil noirs';
+UPDATE items SET photo = '/uploads/sac à dos noir.webp' WHERE title = 'Sac à dos noir';
+UPDATE items SET photo = '/uploads/gourde en inox.jpg' WHERE title = 'Gourde en inox verte';
+UPDATE items SET photo = '/uploads/trousses de cles.jpg' WHERE title = 'Trousse de clés et effets personnels';
+
+
+-- Réclamations de test (adaptées aux annonces créées)
 INSERT OR IGNORE INTO claims (item_id, claimant_id, status_id)
 VALUES (
-    (SELECT id FROM items WHERE title = 'Trousseau de clés trouvé'),
+    (SELECT id FROM items WHERE title = 'Écouteurs sans fil noirs'),
     (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
     (SELECT id FROM claimStatus WHERE label_fr = 'En attente')
 );
 
--- Réclamation 2 : Adam réclame le téléphone trouvé (acceptée)
 INSERT OR IGNORE INTO claims (item_id, claimant_id, status_id)
 VALUES (
-    (SELECT id FROM items WHERE title = 'Téléphone trouvé amphithéâtre'),
+    (SELECT id FROM items WHERE title = 'Chargeur de téléphone blanc et câble rouge'),
     (SELECT id FROM users WHERE email = 'adam.bernard@test.fr'),
     (SELECT id FROM claimStatus WHERE label_fr = 'Acceptée')
 );
 
--- Réclamation 3 : Thomas réclame le sac trouvé (refusée)
 INSERT OR IGNORE INTO claims (item_id, claimant_id, status_id)
 VALUES (
-    (SELECT id FROM items WHERE title = 'Sac noir trouvé'),
+    (SELECT id FROM items WHERE title = 'Gourde en inox verte'),
     (SELECT id FROM users WHERE email = 'thomas.petit@test.fr'),
     (SELECT id FROM claimStatus WHERE label_fr = 'Refusée')
 );
 
--- Réclamation 4 : Lucas réclame la carte trouvée (clôturée)
 INSERT OR IGNORE INTO claims (item_id, claimant_id, status_id)
 VALUES (
-    (SELECT id FROM items WHERE title = 'Carte étudiante trouvée'),
-    (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
+    (SELECT id FROM items WHERE title = 'Trousse de clés et effets personnels'),
+    (SELECT id FROM users WHERE email = 'emma.legoff@test.fr'),
     (SELECT id FROM claimStatus WHERE label_fr = 'Clôturée')
 );
 
 
-
-
-
-
--- Messages pour le trousseau de clés
+-- Messages de test
 INSERT INTO messages (claim_id, sender_id, body)
 SELECT
     c.id,
     u.id,
-    'Bonjour, je pense que ce trousseau est le mien. Il possède trois clés et un porte-clés bleu.'
+    'Bonjour, je pense que ces écouteurs noirs sont les miens.'
 FROM claims c
 JOIN items i ON i.id = c.item_id
 JOIN users u ON u.email = 'lucas.martin@test.fr'
-WHERE i.title = 'Trousseau de clés trouvé'
+WHERE i.title = 'Écouteurs sans fil noirs'
 AND NOT EXISTS (
     SELECT 1 FROM messages m
-    WHERE m.claim_id = c.id AND m.body = 'Bonjour, je pense que ce trousseau est le mien. Il possède trois clés et un porte-clés bleu.'
+    WHERE m.claim_id = c.id AND m.body = 'Bonjour, je pense que ces écouteurs noirs sont les miens.'
 );
 
 INSERT INTO messages (claim_id, sender_id, body)
 SELECT
     c.id,
     u.id,
-    'Bonjour, pouvez-vous me préciser où et quand vous avez perdu vos clés ?'
-FROM claims c
-JOIN items i ON i.id = c.item_id
-JOIN users u ON u.email = 'emma.legoff@test.fr'
-WHERE i.title = 'Trousseau de clés trouvé'
-AND NOT EXISTS (
-    SELECT 1 FROM messages m
-    WHERE m.claim_id = c.id AND m.body = 'Bonjour, pouvez-vous me préciser où et quand vous avez perdu vos clés ?'
-);
-
--- Messages pour le téléphone
-INSERT INTO messages (claim_id, sender_id, body)
-SELECT
-    c.id,
-    u.id,
-    'Le téléphone perdu est bien un iPhone noir avec une coque transparente.'
-FROM claims c
-JOIN items i ON i.id = c.item_id
-JOIN users u ON u.email = 'adam.bernard@test.fr'
-WHERE i.title = 'Téléphone trouvé amphithéâtre'
-AND NOT EXISTS (
-    SELECT 1 FROM messages m
-    WHERE m.claim_id = c.id AND m.body = 'Le téléphone perdu est bien un iPhone noir avec une coque transparente.'
-);
-
-INSERT INTO messages (claim_id, sender_id, body)
-SELECT
-    c.id,
-    u.id,
-    'Merci pour les précisions. La réclamation est acceptée.'
+    'Bonjour, pouvez-vous me préciser où vous les avez laissés ?'
 FROM claims c
 JOIN items i ON i.id = c.item_id
 JOIN users u ON u.email = 'sarah.moreau@test.fr'
-WHERE i.title = 'Téléphone trouvé amphithéâtre'
+WHERE i.title = 'Écouteurs sans fil noirs'
 AND NOT EXISTS (
     SELECT 1 FROM messages m
-    WHERE m.claim_id = c.id AND m.body = 'Merci pour les précisions. La réclamation est acceptée.'
+    WHERE m.claim_id = c.id AND m.body = 'Bonjour, pouvez-vous me préciser où vous les avez laissés ?'
 );
-
--- Messages pour le sac
-INSERT INTO messages (claim_id, sender_id, body)
-SELECT
-    c.id,
-    u.id,
-    'Je pense que ce sac est le mien, il contient des cahiers et une trousse.'
-FROM claims c
-JOIN items i ON i.id = c.item_id
-JOIN users u ON u.email = 'thomas.petit@test.fr'
-WHERE i.title = 'Sac noir trouvé'
-AND NOT EXISTS (
-    SELECT 1 FROM messages m
-    WHERE m.claim_id = c.id AND m.body = 'Je pense que ce sac est le mien, il contient des cahiers et une trousse.'
-);
-
-INSERT INTO messages (claim_id, sender_id, body)
-SELECT
-    c.id,
-    u.id,
-    'Les informations ne permettent pas de confirmer que le sac vous appartient.'
-FROM claims c
-JOIN items i ON i.id = c.item_id
-JOIN users u ON u.email = 'lina.dubois@test.fr'
-WHERE i.title = 'Sac noir trouvé'
-AND NOT EXISTS (
-    SELECT 1 FROM messages m
-    WHERE m.claim_id = c.id AND m.body = 'Les informations ne permettent pas de confirmer que le sac vous appartient.'
-);
-
-
-
-
-
-
-
