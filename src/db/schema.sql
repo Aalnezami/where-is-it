@@ -517,6 +517,27 @@ WHERE NOT EXISTS (
     SELECT 1 FROM items WHERE title = 'Gourde oubliée après entraînement'
 );
 
+
+-- 20 : Camping Car (Perdu)
+INSERT INTO items (user_id, type_id, title, description, category_id, color_id, place, city_id, date, photo)
+SELECT
+    (SELECT id FROM users WHERE email = 'lucas.martin@test.fr'),
+    (SELECT id FROM itemType WHERE label_fr = 'Perdu'),
+    'Camping Car',
+    'Normalement il est rose ...',
+    (SELECT id FROM categories WHERE label_fr = 'Autre'),
+    (SELECT id FROM colors WHERE label_fr = 'Rose'),
+    'sur le parking du théâtre',
+    (SELECT id FROM cities WHERE name = 'Quimper' AND postal_code = '29000'),
+    '2026-12-11',
+    'OIP (1).jpg'
+WHERE NOT EXISTS (
+    SELECT 1 FROM items WHERE title = 'Camping Car'
+);
+
+UPDATE items SET photo = 'OIP (1).jpg' WHERE title = 'Camping Car';
+
+
 -- Assure les noms de photos :
 UPDATE items SET photo = 'lunettes de soleil.jpg' WHERE title = 'Paire de lunettes trouvée';
 UPDATE items SET photo = 'parapluie pliant.jpg' WHERE title = 'Modèle trouvé près du parking';
